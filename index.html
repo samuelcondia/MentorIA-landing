@@ -112,7 +112,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 .screen{background:var(--blanco);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;height:560px}
 .wa-head{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
 .wa-avatar{width:36px;height:36px;border-radius:50%;background:var(--blanco);display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
-.wa-avatar svg{width:22px;height:22px}
+.wa-avatar svg,.wa-avatar img{width:26px;height:26px;object-fit:contain}
 .wa-head .who{line-height:1.2}
 .wa-head .who b{font-size:.92rem;display:block;font-weight:700}
 .wa-head .who span{font-size:.72rem;opacity:.8;font-weight:400}
@@ -264,7 +264,7 @@ footer a:hover{color:var(--navy)}
     <div class="rv">
       <div class="phone" aria-hidden="true">
         <div class="screen">
-          <div class="wa-head"><div class="wa-avatar"><svg viewBox="0 0 24 24"><polygon points="4,20 13,11 13,15 20,8 20,4 16,4 13,7 13,11" fill="#1A365D"/><polygon points="13,7 20,4 16,11" fill="#03B384"/></svg></div><div class="who"><b>TutorLean · MentorIA Pro</b><span>en línea</span></div></div>
+          <div class="wa-head"><div class="wa-avatar"><img src="img/favicon-512.png" alt="MentorIA Pro"></div><div class="who"><b>TutorLean · MentorIA Pro</b><span>en línea</span></div></div>
           <div class="chat">
             <div class="msg in show">Hola, Andrés 👋 Bienvenido a la <b>Sesión 4 — Metodología 5S</b> del Módulo 1.<span class="t">6:00 p.m.</span></div>
             <div class="msg in show"><span class="video"><span class="play">▶</span><br>Video · Sesión 4 · 7 min</span>Cuando termines el video, escribe <b>LISTO</b> para iniciar tu evaluación.<span class="t">6:00 p.m.</span></div>
@@ -315,7 +315,7 @@ footer a:hover{color:var(--navy)}
     <div class="rv">
       <div class="phone" id="phone-demo">
         <div class="screen">
-          <div class="wa-head"><div class="wa-avatar"><svg viewBox="0 0 24 24"><polygon points="4,20 13,11 13,15 20,8 20,4 16,4 13,7 13,11" fill="#1A365D"/><polygon points="13,7 20,4 16,11" fill="#03B384"/></svg></div><div class="who"><b>TutorLean · MentorIA Pro</b><span>escribiendo…</span></div></div>
+          <div class="wa-head"><div class="wa-avatar"><img src="img/favicon-512.png" alt="MentorIA Pro"></div><div class="who"><b>TutorLean · MentorIA Pro</b><span>escribiendo…</span></div></div>
           <div class="chat" id="chat-demo" aria-label="Demostración de conversación con TutorLean">
             <div class="msg in">Buenas tardes, María 👋 Hoy continuamos con la <b>Sesión 2 — Los 8 desperdicios (Muda)</b>.<span class="t">6:00 p.m.</span></div>
             <div class="msg in"><span class="video"><span class="play">▶</span><br>Video · Sesión 2 · 8 min</span>Escribe <b>LISTO</b> cuando termines de verlo.<span class="t">6:00 p.m.</span></div>
