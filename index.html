@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TutorLean — Capacite a sus operarios sin parar la producción | MentorIA Pro</title>
 <meta name="description" content="TutorLean, un tutor de MentorIA Pro: curso de Lean Manufacturing por WhatsApp con evidencia auditable de competencia para ISO 9001. Diseñado por César Zapata Urquijo, PhD(c), UTP.">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="img/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
@@ -112,13 +116,14 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 .wa-head .who{line-height:1.2}
 .wa-head .who b{font-size:.92rem;display:block;font-weight:700}
 .wa-head .who span{font-size:.72rem;opacity:.8;font-weight:400}
-.chat{flex:1;padding:16px 12px;overflow:hidden;display:flex;flex-direction:column;gap:10px;background:var(--gris-nube)}
+.chat{flex:1;padding:16px 12px;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:10px;background:var(--gris-nube)}
+.chat::-webkit-scrollbar{display:none}
 .msg{max-width:84%;padding:10px 13px;border-radius:12px;font-size:.84rem;line-height:1.45;box-shadow:0 1px 2px rgba(26,54,93,.08);opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease}
 .msg.show{opacity:1;transform:none}
 .msg.in{background:var(--blanco);align-self:flex-start;border-top-left-radius:4px}
 .msg.out{background:var(--verde-niebla);align-self:flex-end;border-top-right-radius:4px}
 .msg .t{display:block;text-align:right;font-size:.62rem;color:var(--gris-pizarra);margin-top:4px}
-.msg .video{background:var(--navy);color:#fff;border-radius:8px;padding:24px 12px;text-align:center;font-size:.76rem;margin-bottom:8px}
+.msg .video{display:block;background:var(--navy);color:#fff;border-radius:8px;padding:24px 12px;text-align:center;font-size:.76rem;margin-bottom:8px}
 .msg .video .play{width:34px;height:34px;border-radius:50%;background:var(--verde);display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px;color:#fff;font-size:.9rem}
 .msg b.tick{color:var(--verde);font-weight:700}
 
@@ -493,7 +498,18 @@ const io = new IntersectionObserver(entries=>{
 },{threshold:.15});
 rv.forEach(el=>io.observe(el));
 
-// Demo del chat: mensajes escalonados como en WhatsApp
+// Chat estático del héroe: lo dejamos desplazado al mensaje más reciente,
+// igual que al abrir una conversación real de WhatsApp. Se aplica en 'load'
+// (no al parsear el HTML) para que fuentes e imágenes ya hayan definido la
+// altura final del contenido antes de calcular el scroll.
+function scrollHeroChatToBottom(){
+  document.querySelectorAll('.hero .chat').forEach(c => { c.scrollTop = c.scrollHeight; });
+}
+window.addEventListener('load', scrollHeroChatToBottom);
+scrollHeroChatToBottom();
+
+// Demo del chat: mensajes escalonados como en WhatsApp, con scroll automático
+// hacia el mensaje más nuevo a medida que van apareciendo
 const chat = document.getElementById('chat-demo');
 if(chat){
   const msgs = chat.querySelectorAll('.msg');
@@ -503,8 +519,14 @@ if(chat){
       if(entry.isIntersecting){
         msgs.forEach((m,i)=>{
           if(prefersReduced){ m.classList.add('show'); }
-          else{ setTimeout(()=>m.classList.add('show'), 450*i); }
+          else{
+            setTimeout(()=>{
+              m.classList.add('show');
+              chat.scrollTo({top: chat.scrollHeight, behavior:'smooth'});
+            }, 450*i);
+          }
         });
+        if(prefersReduced){ chat.scrollTop = chat.scrollHeight; }
         chatIO.disconnect();
       }
     });
